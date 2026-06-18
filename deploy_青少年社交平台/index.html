@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青少年社交平台使用行为可视化研究</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px 50px;
+        }
+        .hero h1 {
+            font-size: 2.2em;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .hero .subtitle {
+            font-size: 1.05em;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        .hero .meta {
+            font-size: 0.9em;
+            opacity: 0.6;
+            margin-top: 10px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.85em;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .section-title {
+            font-size: 1.4em;
+            color: #1a1a2e;
+            border-left: 4px solid #0f3460;
+            padding-left: 14px;
+            margin: 40px 0 20px;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 24px;
+        }
+        @media (max-width: 600px) {
+            .chart-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.5em; }
+        }
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .chart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .chart-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .chart-card .chart-title {
+            padding: 14px 18px;
+            font-size: 0.95em;
+            color: #444;
+            background: #fafafa;
+            border-top: 1px solid #eee;
+        }
+        .data-note {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .data-note h3 {
+            color: #0f3460;
+            margin-bottom: 16px;
+        }
+        .data-note table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        .data-note td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .data-note td:first-child {
+            font-weight: bold;
+            color: #555;
+            width: 180px;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 0.85em;
+        }
+        footer a {
+            color: #0f3460;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>青少年社交平台使用行为可视化研究</h1>
+        <p class="subtitle">基于 500 份问卷数据的多维度分析与交互式可视化</p>
+        <div>
+            <span class="badge">N=500</span>
+            <span class="badge">6个年级段</span>
+            <span class="badge">6大社交平台</span>
+            <span class="badge">心理健康指标</span>
+        </div>
+        <p class="meta">数据收集时间: 2025年5月 | 最后更新: 2026-06-18</p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">可视化图表</h2>
+        <div class="chart-grid">
+        <div class="chart-card">
+            <img src="images/1.png" alt="1" loading="lazy">
+            <p class="chart-title">1</p>
+        </div>
+        <div class="chart-card">
+            <img src="images/analysis_charts.png" alt="analysis_charts" loading="lazy">
+            <p class="chart-title">analysis_charts</p>
+        </div>
+        </div>
+
+        <div class="data-note">
+            <h3>数据集说明</h3>
+            <table>
+                <tr><td>数据来源</td><td>问卷调查（线上投放）</td></tr>
+                <tr><td>投放时间</td><td>2025年5月</td></tr>
+                <tr><td>回收数量</td><td>500 份有效问卷</td></tr>
+                <tr><td>数据类型</td><td>结构化数据（CSV）</td></tr>
+                <tr><td>数据字段</td><td>性别、年级、每日使用时长、平台偏好、使用目的、孤独感评分、生活满意度、FOMO评分、自尊量表评分</td></tr>
+                <tr><td>数据清洗</td><td>删除空值；剔除日均使用时长 &gt; 12 小时的异常值；对性别（1=男, 2=女）和年级（1=高一...6=大三）进行数值编码</td></tr>
+                <tr><td>文件格式</td><td>UTF-8 编码 CSV，兼容 Python/Pandas、Excel、R</td></tr>
+                <tr><td>下载链接</td><td><a href="data/social_media_data.csv" download>下载原始数据 (CSV)</a></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>2025 青少年社交平台使用行为可视化研究 | 数据仅供学术研究使用</p>
+    </footer>
+
+</body>
+</html>
